@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Soundboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>🎵 My Soundboard</h1>
+
+    <!-- 🔹 Carousel at the top -->
+    <div class="carousel">
+        <div class="carousel-track">
+            <img src="image.png" alt="Photo 1">
+            <img src="wow.png" alt="Photo 2">
+            <img src="isababes.png" alt="Photo 3">
+            <img src="ralph.png" alt="Photo 4">
+        </div>
+    </div>
+
+    <div class="music-player">
+        <h2>🎶 Background Music</h2>
+
+        <input type="file" id="musicUpload" accept="audio/*">
+
+        <div id="musicName">No music selected</div>
+
+        <audio id="musicPlayer" controls></audio>
+
+        <label class="loop-label">
+            <input type="checkbox" id="musicLoop">
+            🔁 Loop Music
+        </label>
+    </div>
+
+    <div id="toast"></div>
+
+    <div id="uploadZone" class="upload-zone">
+        <div class="upload-icon"></div>
+
+        <input type="file" id="soundUpload" accept="audio/*" multiple hidden>
+
+        <button id="uploadBtn" type="button">Choose Files</button>
+    </div>
+
+    <div id="soundboard">
+        <div id="emptyState" class="empty-state">
+            <div class="empty-icon">🎵</div>
+            <h3>No Sounds Added</h3>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="confirm-modal">
+        <div class="confirm-box">
+
+            <div class="confirm-icon">🗑️</div>
+
+            <h3>Delete Sound?</h3>
+            <p id="confirmText"></p>
+
+            <div class="confirm-actions">
+                <button id="confirmCancel" type="button">Cancel</button>
+                <button id="confirmDelete" type="button">Delete</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

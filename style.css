@@ -1,0 +1,335 @@
+body {
+    margin: 0;
+    padding: 20px;
+    background: #1a1a1a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#soundUpload {
+    width: 100%;
+    margin: 10px 0 20px;
+}
+
+#soundboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* MUSIC */
+.music-player {
+    background: #2a2a2a;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.music-player h2 {
+    margin: 0;
+    text-align: center;
+}
+
+#musicPlayer {
+    width: 100%;
+}
+
+#musicName {
+    background: #333;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.loop-label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* SOUND CARDS */
+.sound-card {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sound-name {
+    background: #333;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.sound-name-text {
+    display: inline-block;
+}
+
+/* BUTTONS */
+.button-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.button-row button {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.play-btn {
+    background: #2196f3;
+    color: white;
+}
+
+.play-btn.pause-state {
+    background: #ff9800;
+}
+
+.delete-btn {
+    background: #f44336;
+    color: white;
+}
+
+/* TOAST */
+#toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(.9);
+    background: rgba(25, 25, 25, 0.95);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .25s ease;
+    z-index: 9999;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* CONFIRM MODAL */
+.confirm-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+    z-index: 10000;
+}
+
+.confirm-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.confirm-box {
+    width: 340px;
+    max-width: 90vw;
+    background: #1e1e1e;
+    color: white;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.4),
+        0 0 0 1px rgba(255,255,255,.05);
+    transform: scale(.9);
+    transition: .25s ease;
+}
+
+.confirm-modal.show .confirm-box {
+    transform: scale(1);
+}
+
+.confirm-box h3 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.confirm-box p {
+    margin: 0;
+    color: #bdbdbd;
+    line-height: 1.5;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.confirm-actions button {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#confirmCancel {
+    background: #2e2e2e;
+    color: white;
+}
+
+#confirmCancel:hover {
+    background: #3b3b3b;
+}
+
+#confirmDelete {
+    background: #ff4d4d;
+    color: white;
+}
+
+#confirmDelete:hover {
+    background: #ff3333;
+    transform: translateY(-1px);
+}
+
+.confirm-icon {
+    font-size: 52px;
+    margin-bottom: 12px;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 50px 20px;
+    color: #888;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.empty-state span {
+    font-size: 15px;
+    font-weight: 500;
+    color: #aaa;
+}
+
+/* UPLOAD ZONE */
+.upload-zone {
+    border: 2px dashed #555;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    background: rgba(255,255,255,.03);
+    transition: .25s ease;
+}
+
+.upload-zone:hover {
+    border-color: #4cafef;
+    background: rgba(76,175,239,.08);
+}
+
+.upload-zone.drag-over {
+    border-color: #4cafef;
+    background: rgba(76,175,239,.15);
+    transform: scale(1.01);
+}
+
+.upload-icon {
+    font-size: 36px;   /* smaller icon */
+    margin-bottom: 8px;
+}
+
+.upload-zone h3 {
+    margin: 0;
+    font-size: 16px;   /* smaller heading */
+    font-weight: 600;
+}
+
+.upload-zone p {
+    color: #999;
+    margin: 6px 0 14px;
+    font-size: 13px;   /* smaller subtext */
+}
+
+#uploadBtn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .2s;
+    font-size: 14px;
+}
+
+#uploadBtn:hover {
+    transform: translateY(-1px);
+}
+
+/* CAROUSEL */
+/* CAROUSEL */
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 500px;   /* smaller overall size */
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.carousel-track {
+    display: flex;
+    width: 100%;
+    animation: slide 16s infinite;
+}
+
+.carousel-track img {
+    width: 100%;        /* scale to container width */
+    height: auto;       /* keep full aspect ratio */
+    flex-shrink: 0;
+    object-fit: contain; /* show full picture without cropping */
+    background: #000;    /* optional: black bars if aspect ratio differs */
+}
+
+/* Animation keyframes */
+@keyframes slide {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(0); }
+    25%  { transform: translateX(-100%); }
+    45%  { transform: translateX(-100%); }
+    50%  { transform: translateX(-200%); }
+    70%  { transform: translateX(-200%); }
+    75%  { transform: translateX(-300%); }
+    95%  { transform: translateX(-300%); }
+    100% { transform: translateX(0); }
+}
